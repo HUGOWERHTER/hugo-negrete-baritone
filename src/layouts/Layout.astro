@@ -77,6 +77,19 @@ const enFullUrl = Astro.site ? new URL(enUrl, Astro.site).toString() : enUrl;
 const esFullUrl = Astro.site ? new URL(esUrl, Astro.site).toString() : esUrl;
 const itFullUrl = Astro.site ? new URL(itUrl, Astro.site).toString() : itUrl;
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Hugo Negrete',
+  url: 'https://hugonegrete.com',
+  image: 'https://hugonegrete.com/images/hugo-negrete-900x1024.avif',
+  jobTitle: lang === 'es' ? 'Barítono Lírico' : lang === 'it' ? 'Baritono Lirico' : 'Lyric Baritone',
+  description,
+  nationality: ['Argentina', 'Spain'],
+  knowsAbout: ['Opera', 'Zarzuela', 'Lied', 'Oratorio', 'Argentine Art Song', 'Chamber Tango'],
+  sameAs: ['https://open.spotify.com/album/6go8Bc1fAzLlSbcOKcjtQP'],
+};
+
 const homeHref = lang === 'en' ? '/' : `/${lang}`;
 ---
 
@@ -104,6 +117,8 @@ const homeHref = lang === 'en' ? '/' : `/${lang}`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <ClientRouter />
   </head>
