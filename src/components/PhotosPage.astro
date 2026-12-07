@@ -83,35 +83,38 @@ const bottomRow = [
   </div>
 
   <script>
-    document.addEventListener('astro:page-load', () => {
+    function initLightbox() {
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
       const closeBtn = document.getElementById('lightbox-close');
+      if (!lightbox || !lightboxImg || lightbox.dataset.bound === '1') return;
+      lightbox.dataset.bound = '1';
 
       document.querySelectorAll('.photo-card').forEach((btn) => {
         btn.addEventListener('click', () => {
           const src = btn.getAttribute('data-src') || '';
           const alt = btn.getAttribute('data-alt') || '';
-          if (lightbox && lightboxImg) {
-            lightboxImg.src = src;
-            lightboxImg.alt = alt;
-            lightbox.hidden = false;
-          }
+          lightboxImg.src = src;
+          lightboxImg.alt = alt;
+          lightbox.hidden = false;
         });
       });
 
       const closeLightbox = () => {
-        if (lightbox) lightbox.hidden = true;
+        lightbox.hidden = true;
       };
 
       closeBtn?.addEventListener('click', closeLightbox);
-      lightbox?.addEventListener('click', (e) => {
+      lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) closeLightbox();
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeLightbox();
       });
-    });
+    }
+
+    initLightbox();
+    document.addEventListener('astro:page-load', initLightbox);
   </script>
 </Layout>
 

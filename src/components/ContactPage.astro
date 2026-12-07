@@ -96,12 +96,14 @@ const t =
   </section>
 
   <script>
-    document.addEventListener('astro:page-load', () => {
+    function initContactForm() {
       const form = document.getElementById('contact-form') as HTMLFormElement | null;
       const status = document.getElementById('form-status');
       const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+      if (!form || form.dataset.bound === '1') return;
+      form.dataset.bound = '1';
 
-      form?.addEventListener('submit', async (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!status || !submitBtn) return;
 
@@ -142,7 +144,10 @@ const t =
           submitBtn.textContent = form.dataset.submit || 'Submit';
         }
       });
-    });
+    }
+
+    initContactForm();
+    document.addEventListener('astro:page-load', initContactForm);
   </script>
 </Layout>
 

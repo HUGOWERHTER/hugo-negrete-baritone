@@ -303,7 +303,11 @@ const t =
   </section>
 
   <script>
-    document.addEventListener('astro:page-load', () => {
+    function initRepertoireFilters() {
+      const filterBar = document.querySelector('.filter-bar') as HTMLElement | null;
+      if (!filterBar || filterBar.dataset.bound === '1') return;
+      filterBar.dataset.bound = '1';
+
       const filterButtons = document.querySelectorAll('.filter-btn');
       const ariasBlock = document.querySelector('[data-section="arias"]') as HTMLElement | null;
       const rolesBlock = document.querySelector('[data-section="roles"]') as HTMLElement | null;
@@ -329,7 +333,10 @@ const t =
           }
         });
       });
-    });
+    }
+
+    initRepertoireFilters();
+    document.addEventListener('astro:page-load', initRepertoireFilters);
   </script>
 </Layout>
 
