@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  lang?: 'en' | 'es';
+}
+
+const { lang = 'en' } = Astro.props;
+const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '';
+
+const t =
+  lang === 'es'
+    ? {
+        title: 'Contacto – HUGO NEGRETE BARÍTONO',
+        h1: 'CONTACTO',
+        name: 'Nombre',
+        email: 'Correo electrónico',
+        subject: 'Asunto',
+        message: 'Mensaje',
+        submit: 'Enviar mensaje',
+        sending: 'Enviando...',
+        success: '¡Gracias! Tu mensaje fue enviado correctamente.',
+        error: 'Hubo un problema al enviar el mensaje. Inténtalo nuevamente.',
+        noKey: 'Falta configurar PUBLIC_WEB3FORMS_KEY en Vercel para activar el envío a tu correo.',
+      }
+    : {
+        title: 'Contact – HUGO NEGRETE BARITONE',
+        h1: 'CONTACT',
+        name: 'Your Name',
+        email: 'Your Email',
+        subject: 'Your Subject',
+        message: 'Your Message',
+        submit: 'Submit',
+        sending: 'Sending...',
+        success: 'Thank you! Your message has been sent successfully.',
+        error: 'There was an error sending your message. Please try again.',
+        noKey: 'Configure PUBLIC_WEB3FORMS_KEY in Vercel to enable direct email delivery.',
+      };
+---
+
+<Layout title={t.title} lang={lang}>
+  <section class="contact-page">
+    <div class="narrow-wrap">
+      <h1 class="contact-title">{t.h1}</h1>
+
+      <form
+        id="contact-form"
+        class="contact-form"
+        data-key={web3formsKey}
+        data-sending={t.sending}
+        data-submit={t.submit}
+        data-success={t.success}
+        data-error={t.error}
+        data-nokey={t.noKey}
+      >
+        <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+        <div class="form-field">
+          <label for="name">{t.name} <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" required />
+        </div>
+
+        <div class="form-field">
+          <label for="email">{t.email} <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" required />
+        </div>
+
+        <div class="form-field">
+          <label for="subject">{t.subject} <span aria-hidden="true">*</span></label>
+          <input id="subject" name="subject" type="text" required />
+        </div>
+
+        <div class="form-field">
+          <label for="message">{t.message}</label>
+          <textarea id="message" name="message" rows="6" maxlength="2000"></textarea>
+        </div>
+
+        <button id="submit-btn" type="submit" class="btn-burgundy submit-btn">{t.submit}</button>
+        <p id="form-status" class="form-status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const form = document.getElementById('contact-form') as HTMLFormElement | null;
+      const status = document.getElementById('form-status');
+      const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+
+      form?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!status || !submitBtn) return;
+
+        const key = form.dataset.key || '';
+        if (!key) {
+          status.textContent = form.dataset.nokey || '';
+          status.hidden = false;
+          return;
+        }
+
+        const formData = new FormData(form);
+        formData.append('access_key', key);
+        formData.append('from_name', 'Hugo Negrete Website');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = form.dataset.sending || 'Sending...';
+        status.hidden = true;
+
+        try {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            body: formData,
+          });
+          const data = await res.json();
+          if (data.success) {
+            status.textContent = form.dataset.success || '';
+            status.hidden = false;
+            form.reset();
+          } else {
+            status.textContent = form.dataset.error || '';
+            status.hidden = false;
+          }
+        } catch {
+          status.textContent = form.dataset.error || '';
+          status.hidden = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = form.dataset.submit || 'Submit';
+        }
+      });
+    });
+  </script>
+</Layout>
+
+<style>
+  .contact-page {
+    padding: 4rem 0 5rem;
+  }
+
+  .contact-title {
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .form-field label span {
+    color: var(--accent-burgundy);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent-burgundy);
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    border-radius: 4px;
+  }
+
+  .form-status {
+    margin: 0.25rem 0 0;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--accent-burgundy);
+  }
+</style>

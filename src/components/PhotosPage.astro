@@ -1,0 +1,237 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+interface Props {
+  lang?: 'en' | 'es';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const featuredPhoto = {
+  src: '/images/rigoletto-avenida-1024x576.avif',
+  alt: 'Hugo Negrete en Rigoletto, Teatro Avenida',
+};
+
+const stageTrio = [
+  { src: '/images/solo-escenario-1-1024x683.avif', alt: 'Hugo Negrete en escena' },
+  { src: '/images/Cenerentola-1024x683.avif', alt: 'Hugo Negrete en La Cenerentola' },
+  { src: '/images/traviata-duo2-1024x683.avif', alt: 'Hugo Negrete en La Traviata' },
+];
+
+const bottomRow = [
+  { src: '/images/la-verbena-1024x768.avif', alt: 'Hugo Negrete en La Verbena de la Paloma', type: 'wide' },
+  { src: '/images/Solo-pasillo-1-576x1024.avif', alt: 'Hugo Negrete en pasillo de teatro', type: 'tall' },
+  { src: '/images/Ucema-683x1024.avif', alt: 'Hugo Negrete en recital', type: 'tall' },
+];
+---
+
+<Layout title={lang === 'es' ? 'Fotos – HUGO NEGRETE BARÍTONO' : 'Photos – HUGO NEGRETE BARITONE'} lang={lang}>
+  <section class="photos-page">
+    <div class="container gallery-stack">
+      <button
+        type="button"
+        class="photo-card photo-featured"
+        data-src={featuredPhoto.src}
+        data-alt={featuredPhoto.alt}
+        aria-label={featuredPhoto.alt}
+      >
+        <img src={featuredPhoto.src} alt={featuredPhoto.alt} loading="eager" />
+      </button>
+
+      <div class="gallery-trio">
+        {stageTrio.map((photo) => (
+          <button
+            type="button"
+            class="photo-card photo-3-2"
+            data-src={photo.src}
+            data-alt={photo.alt}
+            aria-label={photo.alt}
+          >
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </button>
+        ))}
+      </div>
+
+      <div class="gallery-bottom">
+        {bottomRow.map((photo) => (
+          <button
+            type="button"
+            class:list={['photo-card', photo.type === 'wide' ? 'photo-wide' : 'photo-tall']}
+            data-src={photo.src}
+            data-alt={photo.alt}
+            aria-label={photo.alt}
+          >
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+      const closeBtn = document.getElementById('lightbox-close');
+
+      document.querySelectorAll('.photo-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-src') || '';
+          const alt = btn.getAttribute('data-alt') || '';
+          if (lightbox && lightboxImg) {
+            lightboxImg.src = src;
+            lightboxImg.alt = alt;
+            lightbox.hidden = false;
+          }
+        });
+      });
+
+      const closeLightbox = () => {
+        if (lightbox) lightbox.hidden = true;
+      };
+
+      closeBtn?.addEventListener('click', closeLightbox);
+      lightbox?.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    });
+  </script>
+</Layout>
+
+<style>
+  .photos-page {
+    padding: 3rem 0 5rem;
+  }
+
+  .gallery-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .photo-card {
+    padding: 0;
+    border: none;
+    background: #f3f1ed;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: block;
+    width: 100%;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.13);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transition: transform 0.35s ease;
+  }
+
+  .photo-card:hover img {
+    transform: scale(1.02);
+  }
+
+  .photo-featured {
+    aspect-ratio: 16 / 9;
+    max-height: 540px;
+  }
+
+  .gallery-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .photo-3-2 {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery-bottom {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .photo-wide {
+    aspect-ratio: 4 / 3;
+    height: 100%;
+  }
+
+  .photo-tall {
+    aspect-ratio: 2 / 3;
+    height: 100%;
+  }
+
+  .photo-tall img {
+    object-position: top center;
+  }
+
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 100;
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 6px;
+    object-fit: contain;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 2.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .photos-page {
+      padding: 2rem 0 3.5rem;
+    }
+
+    .gallery-trio {
+      grid-template-columns: 1fr;
+    }
+
+    .gallery-bottom {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
