@@ -1,28 +1,61 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const photos = [
-  { src: '/images/la-verbena-1024x768.avif', alt: 'Hugo Negrete en La Verbena de la Paloma' },
-  { src: '/images/Solo-pasillo-1-576x1024.avif', alt: 'Hugo Negrete en pasillo de teatro' },
+const featuredPhoto = {
+  src: '/images/rigoletto-avenida-1024x576.avif',
+  alt: 'Hugo Negrete en Rigoletto, Teatro Avenida',
+};
+
+const stageTrio = [
   { src: '/images/solo-escenario-1-1024x683.avif', alt: 'Hugo Negrete en escena' },
   { src: '/images/Cenerentola-1024x683.avif', alt: 'Hugo Negrete en La Cenerentola' },
   { src: '/images/traviata-duo2-1024x683.avif', alt: 'Hugo Negrete en La Traviata' },
-  { src: '/images/Ucema-683x1024.avif', alt: 'Hugo Negrete en recital' },
-  { src: '/images/rigoletto-avenida-1024x576.avif', alt: 'Hugo Negrete en Rigoletto, Teatro Avenida' },
+];
+
+const bottomRow = [
+  { src: '/images/la-verbena-1024x768.avif', alt: 'Hugo Negrete en La Verbena de la Paloma', type: 'wide' },
+  { src: '/images/Solo-pasillo-1-576x1024.avif', alt: 'Hugo Negrete en pasillo de teatro', type: 'tall' },
+  { src: '/images/Ucema-683x1024.avif', alt: 'Hugo Negrete en recital', type: 'tall' },
 ];
 ---
 
 <Layout title="Photos – HUGO NEGRETE BARITONO">
   <section class="photos-page">
-    <div class="container">
-      <div class="photos-grid">
-        {photos.map((photo, index) => (
+    <div class="container gallery-stack">
+      <!-- 1. Panorámica destacada (16:9) -->
+      <button
+        type="button"
+        class="photo-card photo-featured"
+        data-src={featuredPhoto.src}
+        data-alt={featuredPhoto.alt}
+        aria-label={`Ampliar ${featuredPhoto.alt}`}
+      >
+        <img src={featuredPhoto.src} alt={featuredPhoto.alt} loading="eager" />
+      </button>
+
+      <!-- 2. Trío de escena (3:2 exacto) -->
+      <div class="gallery-trio">
+        {stageTrio.map((photo) => (
           <button
             type="button"
-            class="photo-card"
+            class="photo-card photo-3-2"
             data-src={photo.src}
             data-alt={photo.alt}
-            data-index={index}
+            aria-label={`Ampliar ${photo.alt}`}
+          >
+            <img src={photo.src} alt={photo.alt} loading="lazy" />
+          </button>
+        ))}
+      </div>
+
+      <!-- 3. Fila equilibrada: horizontal (2fr) + 2 verticales (1fr + 1fr) -->
+      <div class="gallery-bottom">
+        {bottomRow.map((photo) => (
+          <button
+            type="button"
+            class:list={['photo-card', photo.type === 'wide' ? 'photo-wide' : 'photo-tall']}
+            data-src={photo.src}
+            data-alt={photo.alt}
             aria-label={`Ampliar ${photo.alt}`}
           >
             <img src={photo.src} alt={photo.alt} loading="lazy" />
@@ -71,13 +104,13 @@ const photos = [
 
 <style>
   .photos-page {
-    padding: 3.5rem 0 5rem;
+    padding: 3rem 0 5rem;
   }
 
-  .photos-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+  .gallery-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .photo-card {
@@ -87,20 +120,62 @@ const photos = [
     border-radius: 6px;
     overflow: hidden;
     cursor: pointer;
-    aspect-ratio: 4 / 3;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: block;
+    width: 100%;
   }
 
   .photo-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.13);
   }
 
   .photo-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 20%;
+    transition: transform 0.35s ease;
+  }
+
+  .photo-card:hover img {
+    transform: scale(1.02);
+  }
+
+  .photo-featured {
+    aspect-ratio: 16 / 9;
+    max-height: 540px;
+  }
+
+  .gallery-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .photo-3-2 {
+    aspect-ratio: 3 / 2;
+  }
+
+  .gallery-bottom {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .photo-wide {
+    aspect-ratio: 4 / 3;
+    height: 100%;
+  }
+
+  .photo-tall {
+    aspect-ratio: 2 / 3;
+    height: 100%;
+  }
+
+  .photo-tall img {
     object-position: top center;
   }
 
@@ -138,15 +213,21 @@ const photos = [
     cursor: pointer;
   }
 
-  @media (max-width: 900px) {
-    .photos-grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 768px) {
+    .photos-page {
+      padding: 2rem 0 3.5rem;
     }
-  }
 
-  @media (max-width: 540px) {
-    .photos-grid {
+    .gallery-trio {
       grid-template-columns: 1fr;
+    }
+
+    .gallery-bottom {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .photo-wide {
+      grid-column: 1 / -1;
     }
   }
 </style>
