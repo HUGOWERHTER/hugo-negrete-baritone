@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Bio – HUGO NEGRETE BARITONO">
+  <section class="bio-page">
+    <div class="content-wrap">
+      <!-- Intro 2 Columns -->
+      <div class="bio-intro">
+        <div class="bio-portrait">
+          <img
+            src="/images/hugo-negrete-medio-678x1024.avif"
+            alt="Hugo Negrete — Lyric Baritone"
+            width="678"
+            height="1024"
+          />
+        </div>
+        <div class="bio-summary-col">
+          <h1>Hugo Negrete</h1>
+          <p class="subtitle-burgundy">LYRIC BARITONE</p>
+          <blockquote class="bio-quote">
+            Hugo Negrete is an Argentine baritone dedicated to the operatic repertoire, chamber song, and vocal concert music. Trained in the classical tradition of Italian lyric singing, his stage work spans roles from the Verdian and bel canto repertoire as well as zarzuela, distinguished by a consistent vocal technique and strong expressive projection. He is also engaged in promoting the Argentine academic repertoire and Rioplatense singer-songwriter tradition. He develops his artistic activity and performances in Europe.
+          </blockquote>
+        </div>
+      </div>
+
+      <!-- Career and Training -->
+      <div class="bio-body">
+        <h2>Career and Training</h2>
+        <p>
+          Hugo Negrete’s artistic activity centers on the operatic repertoire for baritone, concert song, and symphonic-choral repertoire. His stage work spans roles from the Verdian, bel canto, and zarzuela repertoire, distinguished by a noble timbre, vocal consistency, and expressive strength. He performs regularly on stages and in concert halls across Europe.
+        </p>
+        <p>
+          Holding a degree in Lyric Singing, his training is grounded in the rigorous tradition of the Italian school, deepening his study of the vocal pedagogy of maestro Benedetto Lucignani. This technical method prioritizes precise resonance placement, register balance, and breath support that enables him to meet the dramatic and vocal demands of the operatic stage with confidence.
+        </p>
+        <p>
+          Born in Florida and raised in San Isidro (Buenos Aires), his career bridges the great European operatic tradition with the musical heritage of the Río de la Plata region. He devotes ongoing attention to Argentine art song (Guastavino, Ginastera) and classical chamber tango, integrating classical technical discipline with the poetic depth of his native land.
+        </p>
+
+        <div class="bio-actions">
+          <a href="/contact" class="btn-cream" title="Solicitar Biografía en PDF">
+            Download Biography (PDF)
+          </a>
+          <a href="/photos" class="btn-cream">
+            High-Resolution Photos
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .bio-page {
+    padding: 4rem 0 5rem;
+  }
+
+  .bio-intro {
+    display: grid;
+    grid-template-columns: 0.85fr 1.35fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 3.5rem;
+  }
+
+  .bio-portrait img {
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+    width: 100%;
+  }
+
+  .bio-summary-col h1 {
+    margin-bottom: 0.4rem;
+  }
+
+  .bio-summary-col .subtitle-burgundy {
+    margin-bottom: 1.5rem;
+  }
+
+  .bio-quote {
+    margin: 0;
+    padding: 1.5rem 1.75rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--accent-burgundy);
+    font-style: italic;
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  .bio-body {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .bio-body h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .bio-body p {
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .bio-actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .bio-page {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .bio-intro {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

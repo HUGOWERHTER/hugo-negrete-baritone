@@ -1,0 +1,259 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  bodyBg?: 'white' | 'cream';
+}
+
+const {
+  title = 'HUGO NEGRETE BARITONO – Barítono argentino-español residente en Europa',
+  description = 'Barítono argentino-español dedicado al repertorio operístico, canción de cámara, zarzuela y tango.',
+  bodyBg = 'white',
+} = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navItems = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Bio', href: '/bio' },
+  { label: 'Repertoire', href: '/repertoire' },
+  { label: 'Media', href: '/media' },
+  { label: 'Photos', href: '/photos' },
+  { label: 'Contact', href: '/contact' },
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body style={bodyBg === 'cream' ? 'background-color: var(--bg-cream);' : ''}>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="mobile-brand">HUGO NEGRETE BARITONO</a>
+
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Alternar menú principal"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+
+        <nav class="desktop-nav" aria-label="Menú principal">
+          {navItems.map((item, idx) => {
+            const isActive = pathname === item.href;
+            return (
+              <>
+                {idx > 0 && <span class="nav-divider" aria-hidden="true">|</span>}
+                <a href={item.href} class:list={['nav-link', { active: isActive }]}>
+                  {item.label}
+                </a>
+              </>
+            );
+          })}
+        </nav>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Menú móvil" hidden>
+        {navItems.map((item) => {
+          const isActive = pathname === item.href;
+          return (
+            <a href={item.href} class:list={['mobile-nav-link', { active: isActive }]}>
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>Todos los derechos &copy; {new Date().getFullYear()} HUGO NEGRETE BARITONO</p>
+      </div>
+    </footer>
+
+    <button id="scroll-top" class="scroll-top" type="button" aria-label="Scroll al inicio" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <polyline points="18 15 12 9 6 15" />
+      </svg>
+    </button>
+
+    <script>
+      const toggleBtn = document.getElementById('menu-toggle');
+      const mobileNav = document.getElementById('mobile-nav');
+      toggleBtn?.addEventListener('click', () => {
+        const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+        if (mobileNav) mobileNav.hidden = isOpen;
+      });
+
+      const scrollBtn = document.getElementById('scroll-top');
+      window.addEventListener('scroll', () => {
+        if (!scrollBtn) return;
+        scrollBtn.hidden = window.scrollY < 320;
+      });
+      scrollBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background-color: var(--bg-white);
+    border-bottom: 1px solid #eeeeee;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+  }
+
+  .mobile-brand {
+    display: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-heading);
+  }
+
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 0.4rem 0.5rem;
+    color: var(--accent-burgundy);
+    cursor: pointer;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+  }
+
+  .nav-divider {
+    color: #cccccc;
+    font-weight: 300;
+    user-select: none;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    padding: 0.25rem 0;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--accent-burgundy);
+    font-weight: 600;
+  }
+
+  .mobile-nav {
+    border-top: 1px solid #eeeeee;
+    background-color: var(--bg-white);
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    justify-content: center;
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .mobile-nav-link {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    color: var(--text-dark);
+  }
+
+  .mobile-nav-link.active {
+    background-color: #f6eaec;
+    color: var(--accent-burgundy);
+    font-weight: 600;
+  }
+
+  .site-footer {
+    background-color: var(--bg-white);
+    border-top: 1px solid #eeeeee;
+    padding: 1.75rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  .scroll-top {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--accent-burgundy);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+  }
+
+  .scroll-top[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      justify-content: space-between;
+    }
+
+    .mobile-brand {
+      display: inline-block;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+  }
+</style>

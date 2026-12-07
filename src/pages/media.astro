@@ -1,0 +1,194 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Media – HUGO NEGRETE BARITONO">
+  <section class="media-page">
+    <div class="content-wrap">
+      <header class="page-header">
+        <h1>Media</h1>
+        <p class="media-intro">
+          Selected performances in Zarzuela, Opera, Art Song, and Contemporary Works.
+        </p>
+      </header>
+
+      <!-- Zarzuela Highlight -->
+      <section class="media-block">
+        <p class="media-caption-top">
+          <strong>F. Moreno Torroba</strong> — <em>Luisa Fernanda</em>: «Luche la fe por el triunfo»
+        </p>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/svJgJvzORAo"
+            title="F. Moreno Torroba — Luisa Fernanda: Luche la fe por el triunfo"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- Stage Experience (Opera) -->
+      <section class="media-block">
+        <h2>Stage Experience (Selected Opera Productions)</h2>
+        <div class="media-grid-2">
+          <div class="media-item">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/sGxRqoyVOto"
+                title="G. Verdi — Un Ballo in Maschera: Silvano"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <h3>G. Verdi — <em>Un Ballo in Maschera</em>: «Silvano»</h3>
+            <p>Teatro Avenida, Buenos Aires</p>
+          </div>
+
+          <div class="media-item">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/MDkUH6BWNC0?start=19"
+                title="G. Verdi — Rigoletto: Monterone"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <h3>G. Verdi — <em>Rigoletto</em>: «Monterone»</h3>
+            <p>Live Production — Entrance at [0:19]</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Recital -->
+      <section class="media-block">
+        <h2>Live Recital (Voice &amp; Piano)</h2>
+        <p class="media-caption-top">
+          <strong>J. Serrano</strong> — <em>La Dolorosa</em>: «Me da mucho que pensar» (Romanza del Prior)<br />
+          <span class="sub-note">Ciclo «Conciertos en Libertad» — Live Recital (Voice &amp; Piano)</span>
+        </p>
+        <div class="video-embed">
+          <iframe
+            src="https://www.youtube.com/embed/PMMqifZ4Q18"
+            title="J. Serrano — La Dolorosa: Me da mucho que pensar"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- Contemporary Creation & Discography -->
+      <section class="media-block">
+        <h2>Contemporary Creation &amp; Discography</h2>
+        <p class="media-sub">Original contemporary repertoire and studio release (Geneva).</p>
+        <div class="media-grid-2">
+          <div class="media-item">
+            <div class="video-embed">
+              <iframe
+                src="https://www.youtube.com/embed/C7vYQVyIdrQ"
+                title="S. E. Giunta — Pinturita"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <h3>S. E. Giunta — «Pinturita»</h3>
+            <p>Poetry: Celedonio Flores — Geneva Creation</p>
+          </div>
+
+          <div class="media-item">
+            <div class="spotify-wrap">
+              <iframe
+                style="border-radius: 12px;"
+                src="https://open.spotify.com/embed/album/6go8Bc1fAzLlSbcOKcjtQP?si=Lcwbp-UbSsSFDMaHlWyqJQ"
+                width="100%"
+                height="352"
+                frameborder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Spotify — Arias Bacanas"
+              ></iframe>
+            </div>
+            <h3>Album: «Arias Bacanas»</h3>
+            <p>Full Studio Album — Stream on Spotify</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .media-page {
+    padding: 4rem 0 5rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .media-intro {
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .media-block {
+    margin-bottom: 4rem;
+  }
+
+  .media-block h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .media-sub {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .media-caption-top {
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+  }
+
+  .sub-note {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  .media-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .media-item h3 {
+    font-size: 1.15rem;
+    margin-top: 0.9rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .media-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .media-page {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .media-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,220 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Repertoire – HUGO NEGRETE BARITONO" bodyBg="cream">
+  <section class="repertoire-page">
+    <div class="content-wrap">
+      <header class="page-header">
+        <h1>Repertoire</h1>
+        <p class="subtitle-burgundy">Lyric Baritone</p>
+        <p class="genres-line">Opera · Zarzuela · Oratorio · Art Song</p>
+      </header>
+
+      <!-- Audition Arias -->
+      <section class="rep-block">
+        <h2>Audition Arias</h2>
+        <ul class="arias-list">
+          <li><strong>G. Verdi</strong> — <em>Rigoletto</em>: «Cortigiani, vil razza dannata»</li>
+          <li><strong>W. A. Mozart</strong> — <em>Le nozze di Figaro</em>: «Hai già vinta la causa… Vedrò mentr’io sospiro»</li>
+          <li><strong>G. Donizetti</strong> — <em>Don Pasquale</em>: «Bella siccome un angelo»</li>
+          <li><strong>C. Gounod</strong> — <em>Faust</em>: «Avant de quitter ces lieux»</li>
+          <li><strong>G. Bizet</strong> — <em>Les Pêcheurs de Perles</em>: «L’orage s’est calmé… Ô Nadir»</li>
+        </ul>
+      </section>
+
+      <!-- Performed Roles -->
+      <section class="rep-block">
+        <h2>Performed Roles (Stage Experience)</h2>
+        <div class="roles-grid">
+          <div class="role-card">
+            <h3>Opera</h3>
+            <div class="composer-group">
+              <h4>G. Verdi</h4>
+              <ul>
+                <li>Monterone — <em>Rigoletto</em></li>
+                <li>Marchese d’Obigny — <em>La Traviata</em></li>
+                <li>Silvano — <em>Un Ballo in Maschera</em></li>
+              </ul>
+            </div>
+            <div class="composer-group">
+              <h4>G. Rossini</h4>
+              <ul>
+                <li>Alidoro — <em>La Cenerentola</em></li>
+              </ul>
+            </div>
+            <div class="composer-group">
+              <h4>G. Donizetti</h4>
+              <ul>
+                <li>Gasparo — <em>Rita</em></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="role-card">
+            <h3>Zarzuela</h3>
+            <div class="composer-group">
+              <h4>T. Bretón</h4>
+              <ul>
+                <li>Julián — <em>La Verbena de la Paloma</em></li>
+              </ul>
+            </div>
+            <div class="composer-group">
+              <h4>F. Moreno Torroba</h4>
+              <ul>
+                <li>Vidal Hernando — <em>Luisa Fernanda</em></li>
+              </ul>
+            </div>
+            <div class="composer-group">
+              <h4>R. Chapí</h4>
+              <ul>
+                <li>Felipe — <em>La Revoltosa</em></li>
+              </ul>
+            </div>
+            <div class="composer-group">
+              <h4>J. Serrano</h4>
+              <ul>
+                <li>Il Priore — <em>La Dolorosa</em></li>
+              </ul>
+            </div>
+            <div class="composer-group">
+              <h4>J. Guerrero</h4>
+              <ul>
+                <li>Juan Pedro — <em>La Rosa del Azafrán</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Concert, Oratorio & Art Song -->
+      <section class="rep-block">
+        <h2>Concert, Oratorio &amp; Art Song</h2>
+        <div class="roles-grid">
+          <div class="role-card">
+            <h3>Sacred &amp; Oratorio</h3>
+            <ul class="plain-list">
+              <li><strong>F. Mendelssohn</strong> — <em>Elijah</em> (<em>Herr Gott Abrahams / Lord God of Abraham</em>)</li>
+              <li><strong>G. F. Handel</strong> — <em>Judas Maccabaeus</em> (<em>Arm, arm, ye brave!</em>)</li>
+            </ul>
+          </div>
+          <div class="role-card">
+            <h3>Art Song &amp; Chamber Music</h3>
+            <ul class="plain-list">
+              <li>Italian &amp; German Art Song (<em>Antiche arie</em>, <em>Lieder</em>)</li>
+              <li>Argentine Academic Song (C. Guastavino, A. Ginastera) &amp; Classical Chamber Tango</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="rep-actions">
+        <a href="/contact" class="btn-cream" title="Solicitar Repertorio en PDF">
+          Download Repertoire (PDF)
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .repertoire-page {
+    padding: 4rem 0 5rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .page-header h1 {
+    margin-bottom: 0.4rem;
+  }
+
+  .page-header .subtitle-burgundy {
+    margin-bottom: 0.4rem;
+  }
+
+  .genres-line {
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .rep-block {
+    margin-bottom: 3rem;
+  }
+
+  .rep-block h2 {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .arias-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--text-dark);
+  }
+
+  .arias-list li {
+    margin-bottom: 0.6rem;
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .role-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 1.75rem;
+  }
+
+  .role-card h3 {
+    color: var(--accent-burgundy);
+    margin-bottom: 1.25rem;
+  }
+
+  .composer-group {
+    margin-bottom: 1.15rem;
+  }
+
+  .composer-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .composer-group h4 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .composer-group ul,
+  .plain-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    color: var(--text-muted);
+  }
+
+  .composer-group li,
+  .plain-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .rep-actions {
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .repertoire-page {
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .roles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

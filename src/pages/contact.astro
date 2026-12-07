@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact – HUGO NEGRETE BARITONO">
+  <section class="contact-page">
+    <div class="narrow-wrap">
+      <h1 class="contact-title">CONTACT</h1>
+
+      <!--
+        Para recibir los mensajes en tu correo al desplegar en Vercel:
+        Reemplaza action="#" por tu endpoint de Formspree (ej: https://formspree.io/f/tu_id)
+        o Web3Forms, o pídelo y lo conectamos a una ruta API de Vercel.
+      -->
+      <form id="contact-form" class="contact-form" action="#" method="POST">
+        <div class="form-field">
+          <label for="name">Your Name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" required />
+        </div>
+
+        <div class="form-field">
+          <label for="email">Your Email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" required />
+        </div>
+
+        <div class="form-field">
+          <label for="subject">Your Subject <span aria-hidden="true">*</span></label>
+          <input id="subject" name="subject" type="text" required />
+        </div>
+
+        <div class="form-field">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" rows="6" maxlength="2000"></textarea>
+        </div>
+
+        <button type="submit" class="btn-burgundy submit-btn">Submit</button>
+        <p id="form-status" class="form-status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const status = document.getElementById('form-status');
+
+    form?.addEventListener('submit', (e) => {
+      const action = form.getAttribute('action');
+      if (!action || action === '#') {
+        e.preventDefault();
+        if (status) {
+          status.textContent = 'Formulario listo. Falta conectar tu correo (Formspree / Web3Forms / Vercel) para enviar mensajes reales.';
+          status.hidden = false;
+        }
+      }
+    });
+  </script>
+</Layout>
+
+<style>
+  .contact-page {
+    padding: 4rem 0 5rem;
+  }
+
+  .contact-title {
+    margin-bottom: 2rem;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-field label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+  }
+
+  .form-field label span {
+    color: var(--accent-burgundy);
+  }
+
+  .form-field input,
+  .form-field textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+  }
+
+  .form-field input:focus,
+  .form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent-burgundy);
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    border-radius: 4px;
+  }
+
+  .form-status {
+    margin: 0.25rem 0 0;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--accent-burgundy);
+  }
+</style>
