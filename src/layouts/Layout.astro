@@ -102,6 +102,12 @@ const homeHref = lang === 'en' ? '/' : `/${lang}`;
     <title>{title}</title>
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enFullUrl} />
     <link rel="alternate" hreflang="es" href={esFullUrl} />
@@ -183,7 +189,20 @@ const homeHref = lang === 'en' ? '/' : `/${lang}`;
     </main>
 
     <footer class="site-footer">
-      <div class="container">
+      <div class="container footer-inner">
+        <div class="footer-links">
+          <a href={`${homeHref === '/' ? '' : homeHref}/contact`}>
+            {lang === 'es' ? 'Contacto / Booking' : lang === 'it' ? 'Contatti / Booking' : 'Booking & Contact'}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/docs/Hugo-Negrete-Biography.pdf" download>
+            {lang === 'es' ? 'Biografía (PDF)' : lang === 'it' ? 'Biografia (PDF)' : 'Biography (PDF)'}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="/docs/Hugo-Negrete-Repertoire.pdf" download>
+            {lang === 'es' ? 'Repertorio (PDF)' : lang === 'it' ? 'Repertorio (PDF)' : 'Repertoire (PDF)'}
+          </a>
+        </div>
         <p>
           {lang === 'es'
             ? `Todos los derechos © ${new Date().getFullYear()} HUGO NEGRETE BARÍTONO`
@@ -374,10 +393,34 @@ const homeHref = lang === 'en' ? '/' : `/${lang}`;
   .site-footer {
     background-color: var(--bg-white);
     border-top: 1px solid #eeeeee;
-    padding: 1.75rem 0;
+    padding: 2rem 0;
     text-align: center;
     font-size: 0.875rem;
     color: var(--text-muted);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .footer-links a {
+    color: var(--text-dark);
+    transition: color 0.15s ease;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent-burgundy);
   }
 
   .site-footer p {
