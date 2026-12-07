@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const { lang = 'en' } = Astro.props;
-const prefix = lang === 'es' ? '/es' : '';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 
 const t =
   lang === 'es'
@@ -31,27 +31,49 @@ const t =
         btnPdf: 'Descargar Repertorio (PDF)',
         btnBooking: 'Contacto y Audiciones',
       }
-    : {
-        title: 'Repertoire – HUGO NEGRETE BARITONE',
-        h1: 'Repertoire',
-        subtitle: 'Lyric Baritone',
-        genres: 'Opera · Zarzuela · Oratorio · Art Song',
-        fAll: 'All',
-        fArias: 'Audition Arias',
-        fOpera: 'Opera',
-        fZarzuela: 'Zarzuela',
-        fConcert: 'Oratorio & Art Song',
-        ariasTitle: 'Audition Arias',
-        watch: '▶ Watch',
-        rolesTitle: 'Performed Roles (Stage Experience)',
-        operaTitle: 'Opera',
-        zarzuelaTitle: 'Zarzuela',
-        concertTitle: 'Concert, Oratorio & Art Song',
-        sacredTitle: 'Sacred & Oratorio',
-        chamberTitle: 'Art Song & Chamber Music',
-        btnPdf: 'Download Repertoire (PDF)',
-        btnBooking: 'Booking & Auditions',
-      };
+    : lang === 'it'
+      ? {
+          title: 'Repertorio – HUGO NEGRETE BARITONO',
+          h1: 'Repertorio',
+          subtitle: 'Baritono Lirico',
+          genres: 'Opera · Zarzuela · Oratorio · Lirica da Camera',
+          fAll: 'Tutto',
+          fArias: 'Arie d’Audizione',
+          fOpera: 'Opera',
+          fZarzuela: 'Zarzuela',
+          fConcert: 'Oratorio e Camera',
+          ariasTitle: 'Arie d’Audizione',
+          watch: '▶ Guarda',
+          rolesTitle: 'Ruoli Interpretati (Esperienza Scenica)',
+          operaTitle: 'Opera',
+          zarzuelaTitle: 'Zarzuela',
+          concertTitle: 'Concerto, Oratorio e Lirica da Camera',
+          sacredTitle: 'Sacro e Oratorio',
+          chamberTitle: 'Lirica da Camera e Lied',
+          btnPdf: 'Scarica Repertorio (PDF)',
+          btnBooking: 'Contatti e Audizioni',
+        }
+      : {
+          title: 'Repertoire – HUGO NEGRETE BARITONE',
+          h1: 'Repertoire',
+          subtitle: 'Lyric Baritone',
+          genres: 'Opera · Zarzuela · Oratorio · Art Song',
+          fAll: 'All',
+          fArias: 'Audition Arias',
+          fOpera: 'Opera',
+          fZarzuela: 'Zarzuela',
+          fConcert: 'Oratorio & Art Song',
+          ariasTitle: 'Audition Arias',
+          watch: '▶ Watch',
+          rolesTitle: 'Performed Roles (Stage Experience)',
+          operaTitle: 'Opera',
+          zarzuelaTitle: 'Zarzuela',
+          concertTitle: 'Concert, Oratorio & Art Song',
+          sacredTitle: 'Sacred & Oratorio',
+          chamberTitle: 'Art Song & Chamber Music',
+          btnPdf: 'Download Repertoire (PDF)',
+          btnBooking: 'Booking & Auditions',
+        };
 ---
 
 <Layout title={t.title} bodyBg="cream" lang={lang}>

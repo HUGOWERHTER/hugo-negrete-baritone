@@ -6,26 +6,36 @@ interface Props {
   title?: string;
   description?: string;
   bodyBg?: 'white' | 'cream';
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const {
   lang = 'en',
   title = lang === 'es'
     ? 'HUGO NEGRETE BARÍTONO – Barítono argentino-español residente en Europa'
-    : 'HUGO NEGRETE BARITONE – Argentine-Spanish Baritone based in Europe',
+    : lang === 'it'
+      ? 'HUGO NEGRETE BARITONO – Baritono argentino-spagnolo residente in Europa'
+      : 'HUGO NEGRETE BARITONE – Argentine-Spanish Baritone based in Europe',
   description = lang === 'es'
     ? 'Barítono argentino-español dedicado al repertorio operístico, canción de cámara, zarzuela y tango.'
-    : 'Argentine-Spanish lyric baritone dedicated to opera, chamber song, zarzuela, and tango.',
+    : lang === 'it'
+      ? 'Baritono argentino-spagnolo dedicato al repertorio operistico, lirica da camera, zarzuela e tango.'
+      : 'Argentine-Spanish lyric baritone dedicated to opera, chamber song, zarzuela, and tango.',
   bodyBg = 'white',
 } = Astro.props;
 
 const rawPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isEsPath = rawPath === '/es' || rawPath.startsWith('/es/');
-const baseRoute = isEsPath ? rawPath.replace(/^\/es/, '') || '/' : rawPath;
+const isItPath = rawPath === '/it' || rawPath.startsWith('/it/');
+const baseRoute = isEsPath
+  ? rawPath.replace(/^\/es/, '') || '/'
+  : isItPath
+    ? rawPath.replace(/^\/it/, '') || '/'
+    : rawPath;
 
 const enUrl = baseRoute;
 const esUrl = baseRoute === '/' ? '/es' : `/es${baseRoute}`;
+const itUrl = baseRoute === '/' ? '/it' : `/it${baseRoute}`;
 
 const navItems =
   lang === 'es'
@@ -37,18 +47,29 @@ const navItems =
         { label: 'Fotos', href: '/es/photos', route: '/photos' },
         { label: 'Contacto', href: '/es/contact', route: '/contact' },
       ]
-    : [
-        { label: 'Home', href: '/', route: '/' },
-        { label: 'Bio', href: '/bio', route: '/bio' },
-        { label: 'Repertoire', href: '/repertoire', route: '/repertoire' },
-        { label: 'Media', href: '/media', route: '/media' },
-        { label: 'Photos', href: '/photos', route: '/photos' },
-        { label: 'Contact', href: '/contact', route: '/contact' },
-      ];
+    : lang === 'it'
+      ? [
+          { label: 'Home', href: '/it', route: '/' },
+          { label: 'Biografia', href: '/it/bio', route: '/bio' },
+          { label: 'Repertorio', href: '/it/repertoire', route: '/repertoire' },
+          { label: 'Media', href: '/it/media', route: '/media' },
+          { label: 'Foto', href: '/it/photos', route: '/photos' },
+          { label: 'Contatti', href: '/it/contact', route: '/contact' },
+        ]
+      : [
+          { label: 'Home', href: '/', route: '/' },
+          { label: 'Bio', href: '/bio', route: '/bio' },
+          { label: 'Repertoire', href: '/repertoire', route: '/repertoire' },
+          { label: 'Media', href: '/media', route: '/media' },
+          { label: 'Photos', href: '/photos', route: '/photos' },
+          { label: 'Contact', href: '/contact', route: '/contact' },
+        ];
 
 const ogImageUrl = Astro.site
   ? new URL('/images/hugo-negrete-baritone.png', Astro.site).toString()
   : '/images/hugo-negrete-baritone.png';
+
+const homeHref = lang === 'en' ? '/' : `/${lang}`;
 ---
 
 <!doctype html>
@@ -76,9 +97,9 @@ const ogImageUrl = Astro.site
   <body style={bodyBg === 'cream' ? 'background-color: var(--bg-cream);' : ''}>
     <header class="site-header">
       <div class="container header-inner">
-        <a href={lang === 'es' ? '/es' : '/'} class="mobile-brand">HUGO NEGRETE</a>
+        <a href={homeHref} class="mobile-brand">HUGO NEGRETE</a>
 
-        <nav class="desktop-nav" aria-label={lang === 'es' ? 'Menú principal' : 'Main navigation'}>
+        <nav class="desktop-nav" aria-label="Main navigation">
           {navItems.map((item, idx) => {
             const isActive = baseRoute === item.route;
             return (
@@ -93,17 +114,19 @@ const ogImageUrl = Astro.site
         </nav>
 
         <div class="header-right">
-          <div class="lang-switch" aria-label={lang === 'es' ? 'Cambiar idioma' : 'Switch language'}>
+          <div class="lang-switch" aria-label="Language switcher">
             <a href={enUrl} class:list={['lang-link', { active: lang === 'en' }]}>EN</a>
             <span class="lang-sep">/</span>
             <a href={esUrl} class:list={['lang-link', { active: lang === 'es' }]}>ES</a>
+            <span class="lang-sep">/</span>
+            <a href={itUrl} class:list={['lang-link', { active: lang === 'it' }]}>IT</a>
           </div>
 
           <button
             id="menu-toggle"
             class="menu-toggle"
             type="button"
-            aria-label={lang === 'es' ? 'Alternar menú principal' : 'Toggle main menu'}
+            aria-label="Toggle menu"
             aria-expanded="false"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -115,7 +138,7 @@ const ogImageUrl = Astro.site
         </div>
       </div>
 
-      <nav id="mobile-nav" class="mobile-nav" aria-label={lang === 'es' ? 'Menú móvil' : 'Mobile menu'} hidden>
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile menu" hidden>
         {navItems.map((item) => {
           const isActive = baseRoute === item.route;
           return (
@@ -136,7 +159,9 @@ const ogImageUrl = Astro.site
         <p>
           {lang === 'es'
             ? `Todos los derechos © ${new Date().getFullYear()} HUGO NEGRETE BARÍTONO`
-            : `All rights reserved © ${new Date().getFullYear()} HUGO NEGRETE BARITONE`}
+            : lang === 'it'
+              ? `Tutti i diritti riservati © ${new Date().getFullYear()} HUGO NEGRETE BARITONO`
+              : `All rights reserved © ${new Date().getFullYear()} HUGO NEGRETE BARITONE`}
         </p>
       </div>
     </footer>

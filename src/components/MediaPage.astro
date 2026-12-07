@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const { lang = 'en' } = Astro.props;
@@ -23,20 +23,35 @@ const t =
         albumTitle: 'Álbum: «Arias Bacanas»',
         albumSub: 'Álbum de estudio completo — Escuchar en Spotify',
       }
-    : {
-        title: 'Media – HUGO NEGRETE BARITONE',
-        h1: 'Media',
-        intro: 'Selected performances in Zarzuela, Opera, Art Song, and Contemporary Works.',
-        stageTitle: 'Stage Experience (Selected Opera Productions)',
-        rigolettoSub: 'Live Production — Entrance at [0:19]',
-        recitalTitle: 'Live Recital (Voice & Piano)',
-        recitalSub: 'Ciclo «Conciertos en Libertad» — Live Recital (Voice & Piano)',
-        contempTitle: 'Contemporary Creation & Discography',
-        contempSub: 'Original contemporary repertoire and studio release (Geneva).',
-        pinturitaSub: 'Poetry: Celedonio Flores — Geneva Creation',
-        albumTitle: 'Album: «Arias Bacanas»',
-        albumSub: 'Full Studio Album — Stream on Spotify',
-      };
+    : lang === 'it'
+      ? {
+          title: 'Media – HUGO NEGRETE BARITONO',
+          h1: 'Media',
+          intro: 'Selezione di interpretazioni di Zarzuela, Opera, Lirica da Camera e Opere Contemporanee.',
+          stageTitle: 'Esperienza Scenica (Produzioni d’Opera)',
+          rigolettoSub: 'Produzione dal vivo — Ingresso a [0:19]',
+          recitalTitle: 'Recital dal Vivo (Voce e Pianoforte)',
+          recitalSub: 'Ciclo «Conciertos en Libertad» — Recital dal vivo (Voce e Pianoforte)',
+          contempTitle: 'Creazione Contemporanea e Discografia',
+          contempSub: 'Repertorio contemporaneo originale e pubblicazione in studio (Ginevra).',
+          pinturitaSub: 'Poesia: Celedonio Flores — Creazione a Ginevra',
+          albumTitle: 'Album: «Arias Bacanas»',
+          albumSub: 'Album completo in studio — Ascolta su Spotify',
+        }
+      : {
+          title: 'Media – HUGO NEGRETE BARITONE',
+          h1: 'Media',
+          intro: 'Selected performances in Zarzuela, Opera, Art Song, and Contemporary Works.',
+          stageTitle: 'Stage Experience (Selected Opera Productions)',
+          rigolettoSub: 'Live Production — Entrance at [0:19]',
+          recitalTitle: 'Live Recital (Voice & Piano)',
+          recitalSub: 'Ciclo «Conciertos en Libertad» — Live Recital (Voice & Piano)',
+          contempTitle: 'Contemporary Creation & Discography',
+          contempSub: 'Original contemporary repertoire and studio release (Geneva).',
+          pinturitaSub: 'Poetry: Celedonio Flores — Geneva Creation',
+          albumTitle: 'Album: «Arias Bacanas»',
+          albumSub: 'Full Studio Album — Stream on Spotify',
+        };
 ---
 
 <Layout title={t.title} lang={lang}>

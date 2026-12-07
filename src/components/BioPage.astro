@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const { lang = 'en' } = Astro.props;
-const prefix = lang === 'es' ? '/es' : '';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 
 const t =
   lang === 'es'
@@ -22,18 +22,31 @@ const t =
         btnPdf: 'Descargar Biografía (PDF)',
         btnPhotos: 'Fotos en Alta Resolución',
       }
-    : {
-        title: 'Bio – HUGO NEGRETE BARITONE',
-        subtitle: 'LYRIC BARITONE',
-        quote:
-          'Hugo Negrete is an Argentine baritone dedicated to the operatic repertoire, chamber song, and vocal concert music. Trained in the classical tradition of Italian lyric singing, his stage work spans roles from the Verdian and bel canto repertoire as well as zarzuela, distinguished by a consistent vocal technique and strong expressive projection. He is also engaged in promoting the Argentine academic repertoire and Rioplatense singer-songwriter tradition. He develops his artistic activity and performances in Europe.',
-        heading: 'Career and Training',
-        p1: 'Hugo Negrete’s artistic activity centers on the operatic repertoire for baritone, concert song, and symphonic-choral repertoire. His stage work spans roles from the Verdian, bel canto, and zarzuela repertoire, distinguished by a noble timbre, vocal consistency, and expressive strength. He performs regularly on stages and in concert halls across Europe.',
-        p2: 'Holding a degree in Lyric Singing, his training is grounded in the rigorous tradition of the Italian school, deepening his study of the vocal pedagogy of maestro Benedetto Lucignani. This technical method prioritizes precise resonance placement, register balance, and breath support that enables him to meet the dramatic and vocal demands of the operatic stage with confidence.',
-        p3: 'Born in Florida and raised in San Isidro (Buenos Aires), his career bridges the great European operatic tradition with the musical heritage of the Río de la Plata region. He devotes ongoing attention to Argentine art song (Guastavino, Ginastera) and classical chamber tango, integrating classical technical discipline with the poetic depth of his native land.',
-        btnPdf: 'Download Biography (PDF)',
-        btnPhotos: 'High-Resolution Photos',
-      };
+    : lang === 'it'
+      ? {
+          title: 'Biografia – HUGO NEGRETE BARITONO',
+          subtitle: 'BARITONO LIRICO',
+          quote:
+            'Hugo Negrete è un baritono argentino dedicato al repertorio operistico, alla lirica da camera e alla musica vocale da concerto. Formato nella tradizione classica del canto lirico italiano, la sua attività scenica spazia dai ruoli verdiani e belcantisti fino alla zarzuela, distinguendosi per una tecnica vocale solida e una spiccata proiezione espressiva. Si dedica inoltre alla valorizzazione del repertorio accademico argentino e della tradizione cantautorale rioplatense, svolgendo la propria attività artistica in Europa.',
+          heading: 'Percorso e Formazione',
+          p1: 'L’attività artistica di Hugo Negrete si concentra sul repertorio operistico per baritono, sulla musica vocale da concerto e sul repertorio sinfonico-corale. Il suo percorso scenico abbraccia ruoli del repertorio verdiano, belcantista e della zarzuela, contraddistinti da un timbro nobile, omogeneità vocale e forza espressiva. Si esibisce regolarmente in teatri e sale da concerto in Europa.',
+          p2: 'Diplomato in Canto Lirico, la sua formazione affonda le radici nella rigorosa tradizione della scuola italiana, approfondendo la pedagogia vocale del maestro Benedetto Lucignani. Questo metodo tecnico privilegia la precisa collocazione della risonanza, l’equilibrio dei registri e il sostegno respiratorio che gli consentono di affrontare con sicurezza le esigenze drammatiche e vocali del palcoscenico operistico.',
+          p3: 'Nato a Florida e cresciuto a San Isidro (Buenos Aires), la sua carriera getta un ponte tra la grande tradizione operistica europea e il patrimonio musicale del Río de la Plata. Dedica costante attenzione alla lirica da camera argentina (Guastavino, Ginastera) e al tango da camera classico, integrando la disciplina tecnica accademica con la profondità poetica della sua terra d’origine.',
+          btnPdf: 'Scarica Biografia (PDF)',
+          btnPhotos: 'Foto ad Alta Risoluzione',
+        }
+      : {
+          title: 'Bio – HUGO NEGRETE BARITONE',
+          subtitle: 'LYRIC BARITONE',
+          quote:
+            'Hugo Negrete is an Argentine baritone dedicated to the operatic repertoire, chamber song, and vocal concert music. Trained in the classical tradition of Italian lyric singing, his stage work spans roles from the Verdian and bel canto repertoire as well as zarzuela, distinguished by a consistent vocal technique and strong expressive projection. He is also engaged in promoting the Argentine academic repertoire and Rioplatense singer-songwriter tradition. He develops his artistic activity and performances in Europe.',
+          heading: 'Career and Training',
+          p1: 'Hugo Negrete’s artistic activity centers on the operatic repertoire for baritone, concert song, and symphonic-choral repertoire. His stage work spans roles from the Verdian, bel canto, and zarzuela repertoire, distinguished by a noble timbre, vocal consistency, and expressive strength. He performs regularly on stages and in concert halls across Europe.',
+          p2: 'Holding a degree in Lyric Singing, his training is grounded in the rigorous tradition of the Italian school, deepening his study of the vocal pedagogy of maestro Benedetto Lucignani. This technical method prioritizes precise resonance placement, register balance, and breath support that enables him to meet the dramatic and vocal demands of the operatic stage with confidence.',
+          p3: 'Born in Florida and raised in San Isidro (Buenos Aires), his career bridges the great European operatic tradition with the musical heritage of the Río de la Plata region. He devotes ongoing attention to Argentine art song (Guastavino, Ginastera) and classical chamber tango, integrating classical technical discipline with the poetic depth of his native land.',
+          btnPdf: 'Download Biography (PDF)',
+          btnPhotos: 'High-Resolution Photos',
+        };
 ---
 
 <Layout title={t.title} lang={lang}>

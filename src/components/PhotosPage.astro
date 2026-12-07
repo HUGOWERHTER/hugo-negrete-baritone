@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const { lang = 'en' } = Astro.props;
@@ -25,7 +25,16 @@ const bottomRow = [
 ];
 ---
 
-<Layout title={lang === 'es' ? 'Fotos – HUGO NEGRETE BARÍTONO' : 'Photos – HUGO NEGRETE BARITONE'} lang={lang}>
+<Layout
+  title={
+    lang === 'es'
+      ? 'Fotos – HUGO NEGRETE BARÍTONO'
+      : lang === 'it'
+        ? 'Foto – HUGO NEGRETE BARITONO'
+        : 'Photos – HUGO NEGRETE BARITONE'
+  }
+  lang={lang}
+>
   <section class="photos-page">
     <div class="container gallery-stack">
       <button

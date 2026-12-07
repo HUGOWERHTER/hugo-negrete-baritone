@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const { lang = 'en' } = Astro.props;
-const prefix = lang === 'es' ? '/es' : '';
+const prefix = lang === 'en' ? '' : `/${lang}`;
 
 const t =
   lang === 'es'
@@ -24,20 +24,35 @@ const t =
         aboutBtn: 'Leer Biografía completa →',
         featuredHeading: 'Interpretación destacada',
       }
-    : {
-        title: 'HUGO NEGRETE BARITONE – Argentine-Spanish Baritone based in Europe',
-        role: 'BARITONE',
-        genres: 'Ópera · Lied · Zarzuela · Tango',
-        tagline:
-          'Performer of lyric repertoire and chamber song, bringing a personal perspective to vocal tradition and Argentine music.',
-        ctaWatch: 'Listen & Watch',
-        ctaContact: 'Contact',
-        aboutHeading: 'About',
-        aboutText:
-          'Hugo Negrete is an Argentine-Spanish baritone dedicated to the operatic repertoire, chamber song, zarzuela, and tango. His work combines classical vocal training, stage experience, and a deep interest in the expressive possibilities of Argentine music.',
-        aboutBtn: 'Read the Biography →',
-        featuredHeading: 'Featured Performance',
-      };
+    : lang === 'it'
+      ? {
+          title: 'HUGO NEGRETE BARITONO – Baritono argentino-spagnolo residente in Europa',
+          role: 'BARITONO',
+          genres: 'Opera · Lied · Zarzuela · Tango',
+          tagline:
+            'Interprete di repertorio lirico e musica vocale da camera, con uno sguardo personale sulla tradizione vocale e sulla musica argentina.',
+          ctaWatch: 'Ascolta e Guarda',
+          ctaContact: 'Contatti',
+          aboutHeading: 'Profilo',
+          aboutText:
+            'Hugo Negrete è un baritono argentino-spagnolo dedicato al repertorio operistico, alla lirica da camera, alla zarzuela e al tango. Il suo percorso unisce formazione vocale classica, esperienza scenica e un profondo interesse per le potenzialità espressive della musica argentina.',
+          aboutBtn: 'Leggi la Biografia completa →',
+          featuredHeading: 'Interpretazione in evidenza',
+        }
+      : {
+          title: 'HUGO NEGRETE BARITONE – Argentine-Spanish Baritone based in Europe',
+          role: 'BARITONE',
+          genres: 'Ópera · Lied · Zarzuela · Tango',
+          tagline:
+            'Performer of lyric repertoire and chamber song, bringing a personal perspective to vocal tradition and Argentine music.',
+          ctaWatch: 'Listen & Watch',
+          ctaContact: 'Contact',
+          aboutHeading: 'About',
+          aboutText:
+            'Hugo Negrete is an Argentine-Spanish baritone dedicated to the operatic repertoire, chamber song, zarzuela, and tango. His work combines classical vocal training, stage experience, and a deep interest in the expressive possibilities of Argentine music.',
+          aboutBtn: 'Read the Biography →',
+          featuredHeading: 'Featured Performance',
+        };
 ---
 
 <Layout title={t.title} lang={lang}>

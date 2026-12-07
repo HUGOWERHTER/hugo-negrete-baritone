@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 interface Props {
-  lang?: 'en' | 'es';
+  lang?: 'en' | 'es' | 'it';
 }
 
 const { lang = 'en' } = Astro.props;
@@ -23,19 +23,33 @@ const t =
         error: 'Hubo un problema al enviar el mensaje. Inténtalo nuevamente.',
         noKey: 'Falta configurar PUBLIC_WEB3FORMS_KEY en Vercel para activar el envío a tu correo.',
       }
-    : {
-        title: 'Contact – HUGO NEGRETE BARITONE',
-        h1: 'CONTACT',
-        name: 'Your Name',
-        email: 'Your Email',
-        subject: 'Your Subject',
-        message: 'Your Message',
-        submit: 'Submit',
-        sending: 'Sending...',
-        success: 'Thank you! Your message has been sent successfully.',
-        error: 'There was an error sending your message. Please try again.',
-        noKey: 'Configure PUBLIC_WEB3FORMS_KEY in Vercel to enable direct email delivery.',
-      };
+    : lang === 'it'
+      ? {
+          title: 'Contatti – HUGO NEGRETE BARITONO',
+          h1: 'CONTATTI',
+          name: 'Nome',
+          email: 'Email',
+          subject: 'Oggetto',
+          message: 'Messaggio',
+          submit: 'Invia messaggio',
+          sending: 'Invio in corso...',
+          success: 'Grazie! Il tuo messaggio è stato inviato correttamente.',
+          error: 'Si è verificato un errore durante l’invio. Riprova.',
+          noKey: 'Configura PUBLIC_WEB3FORMS_KEY su Vercel per attivare l’invio via email.',
+        }
+      : {
+          title: 'Contact – HUGO NEGRETE BARITONE',
+          h1: 'CONTACT',
+          name: 'Your Name',
+          email: 'Your Email',
+          subject: 'Your Subject',
+          message: 'Your Message',
+          submit: 'Submit',
+          sending: 'Sending...',
+          success: 'Thank you! Your message has been sent successfully.',
+          error: 'There was an error sending your message. Please try again.',
+          noKey: 'Configure PUBLIC_WEB3FORMS_KEY in Vercel to enable direct email delivery.',
+        };
 ---
 
 <Layout title={t.title} lang={lang}>
